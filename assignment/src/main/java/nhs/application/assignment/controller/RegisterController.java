@@ -20,7 +20,6 @@ import static nhs.application.assignment.utils.Consts.*;
 
 @Controller
 @RequestMapping(REGISTER)
-@Slf4j
 @AllArgsConstructor
 public class RegisterController {
 
@@ -39,7 +38,6 @@ public class RegisterController {
         String view = REDIRECT + REGISTER;
         if (result.hasErrors()) {
             ErrorResponse errorResponse = errorResponseMapper.mapErrorResponse(result);
-            log.info("Error Response: {}", errorResponse);
             redirectAttributes.addFlashAttribute("errorResponse", errorResponse);
             redirectAttributes.addFlashAttribute(USER, userInfo);
             redirectAttributes.addFlashAttribute("showErrors", true);
