@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Details</title>
+</head>
+<body>
+<!-- Could move to a boilerplate HTML thymeleaf fragment -->
+    <form method="post" th:action="@{/register}" th:object="${user}">
+        <span th:if="${showErrors}">
+            <p style="color: red; font-weight: bold">There was an error, please address the following:</p>
+            <li th:each="error: ${errorResponse?.getFieldErrors()}">
+                <p style="color: red;" th:text="${error?.message()}"></p>
+            </li>
+            <li th:each="globalError: ${errorResponse?.getGlobalErrors()}">
+                <p th:text="${globalError}" style="color: red;"></p>
+            </li>
+        </span>
+        <h1>Register Details</h1>
+        <p><label for="email"> Please enter your email</label>: <input type="text" id="email" name="email" th:field="*{email}"/> </p>
+        <p><label for="password"> Enter a password</label>: <input type="password" id="password" name="password" th:field="*{password}"/> </p>
+        <p><label for="confirmPassword">Confirm your password</label>: <input type="password" id="confirmPassword" name="confirmPassword" th:field="*{confirmedPassword}"/> </p>
+        <input type="submit" value="Submit" />
+
+        <p th:if="${showSuccess}" th:text="${'Successfully registered your interest!'}" style="font-weight: bold; color: green;"></p>
+    </form>
+</body>
+</html>
